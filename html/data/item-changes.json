@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "note": "本文件由 generate_item_changes.py 自动生成，请勿手工编辑。recordedAt 为脚本检测时间（用 --backfill-git 补齐的记录为 git 提交时间），exportTime 为 item.json 的导出时间；两者都不等于项目实际发生变更的时间，变更只可能发生在 prevExportTime 与 exportTime 之间。",
- "generatedAt": "2026-11-12 09:23:21",
- "lastCheckedAt": "2026-11-12 09:23:21",
- "lastExportTime": "2026-11-11T16:25:46.321932",
- "lastChangeAt": "2026-11-12 09:23:21",
- "recordCount": 17,
+ "generatedAt": "2026-11-29 16:55:32",
+ "lastCheckedAt": "2026-11-29 16:55:32",
+ "lastExportTime": "2026-11-29T16:49:38.888183",
+ "lastChangeAt": "2026-11-29 16:55:32",
+ "recordCount": 18,
  "categories": [
   {
    "key": "item",
@@ -25,6 +25,295 @@
   }
  ],
  "records": [
+  {
+   "id": "20261129-165532",
+   "recordedAt": "2026-11-29 16:55:32",
+   "exportTime": "2026-11-29T16:49:38.888183",
+   "prevExportTime": "2026-11-11T16:25:46.321932",
+   "version": "2.2.0",
+   "prevVersion": "2.2.0",
+   "stats": {
+    "total": 15,
+    "add": 4,
+    "remove": 1,
+    "update": 10,
+    "item": 11,
+    "price": 3,
+    "lis": 1,
+    "form": 0
+   },
+   "changes": [
+    {
+     "kind": "item_added",
+     "category": "item",
+     "level": "add",
+     "title": "JY040115 抗肺炎衣原体抗体IgM（定量）",
+     "fields": [
+      {
+       "label": "项目编码",
+       "value": "JY040115"
+      },
+      {
+       "label": "项目名称",
+       "value": "抗肺炎衣原体抗体IgM（定量）"
+      },
+      {
+       "label": "申请单",
+       "value": "14242 免疫室"
+      },
+      {
+       "label": "标本类型",
+       "value": "全血"
+      },
+      {
+       "label": "急诊项目",
+       "value": "否"
+      },
+      {
+       "label": "备注",
+       "value": "定量  化学发光法"
+      },
+      {
+       "label": "输入码",
+       "value": "感染类,上呼感染类/GRL,SHGRL"
+      },
+      {
+       "label": "排序号",
+       "value": "1403"
+      },
+      {
+       "label": "收费合计",
+       "value": "30"
+      },
+      {
+       "label": "收费明细",
+       "value": "250403076 肺炎衣原体抗体检测｜单价 30｜数量 1｜金额 30"
+      }
+     ]
+    },
+    {
+     "kind": "item_removed",
+     "category": "item",
+     "level": "remove",
+     "title": "JY070121 6种肺侵袭性真菌核酸联合检测",
+     "fields": [
+      {
+       "label": "项目编码",
+       "value": "JY070121"
+      },
+      {
+       "label": "项目名称",
+       "value": "6种肺侵袭性真菌核酸联合检测"
+      },
+      {
+       "label": "申请单",
+       "value": "14253 中心实验室"
+      },
+      {
+       "label": "标本类型",
+       "value": "全血"
+      },
+      {
+       "label": "急诊项目",
+       "value": "否"
+      },
+      {
+       "label": "排序号",
+       "value": "70001"
+      },
+      {
+       "label": "收费合计",
+       "value": "510"
+      },
+      {
+       "label": "收费明细",
+       "value": "250403065a 各类病原体DNA定量检测｜单价 85｜数量 6｜金额 510"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020029 C反应蛋白（生化室）",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020034 β2微球蛋白",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020040 淀粉酶",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,尿液,腹水,胸水",
+       "to": "全血,尿液"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020056 氯",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,尿液,脑脊液",
+       "to": "全血,尿液"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020066 丙氨酸氨基转移酶",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020067 天冬氨酸氨基转移酶",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020077 乳酸脱氢酶",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020078 葡萄糖",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY020094 肌酸激酶",
+     "fields": [
+      {
+       "label": "标本类型",
+       "from": "全血,脑脊液",
+       "to": "全血"
+      }
+     ]
+    },
+    {
+     "kind": "price_added",
+     "category": "price",
+     "level": "add",
+     "title": "JY040128 甲型肝炎抗体定量测定(Anti-HAV)",
+     "fields": [
+      {
+       "label": "收费合计",
+       "value": "38"
+      },
+      {
+       "label": "收费明细",
+       "value": "250403001a 甲型肝炎抗体定量测定(Anti-HAV)｜单价 38｜数量 1｜金额 38"
+      }
+     ]
+    },
+    {
+     "kind": "price_added",
+     "category": "price",
+     "level": "add",
+     "title": "JY060070 胃液常规检查",
+     "fields": [
+      {
+       "label": "收费合计",
+       "value": "4.5"
+      },
+      {
+       "label": "收费明细",
+       "value": "250104016 胃液常规检查｜单价 4.5｜数量 1｜金额 4.5"
+      }
+     ]
+    },
+    {
+     "kind": "price_added",
+     "category": "price",
+     "level": "add",
+     "title": "JY060071 隐血试验(OB)",
+     "fields": [
+      {
+       "label": "收费合计",
+       "value": "4"
+      },
+      {
+       "label": "收费明细",
+       "value": "250103002a 隐血试验(OB)｜单价 4｜数量 1｜金额 4"
+      }
+     ]
+    },
+    {
+     "kind": "lis_charge_modified",
+     "category": "lis",
+     "level": "update",
+     "title": "LIS02485（不在诊疗项目表中）",
+     "fields": [
+      {
+       "label": "新增关联分析项目",
+       "value": "anti-HAV 抗甲型肝炎病毒抗体IgM（8681）（分组：G004 免疫室）"
+      },
+      {
+       "label": "取消关联分析项目",
+       "value": "anti-HAV 抗甲型肝炎病毒抗体IgM（5429）（分组：G004 免疫室）"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "20261112-092321",
    "recordedAt": "2026-11-12 09:23:21",
