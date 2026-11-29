@@ -1,6 +1,6 @@
 {
   "version": "2.2.0",
-  "exportTime": "2026-11-11T16:25:46.321932",
+  "exportTime": "2026-11-29T16:49:38.888183",
   "applyForms": [
     {
       "applyFormCode": "14239",
@@ -353,7 +353,7 @@
       "itemCode": "JY020029",
       "itemName": "C反应蛋白（生化室）",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 0,
       "remark": "",
       "inputCode": "感染类,风湿系列/GRL,FSXL",
@@ -373,7 +373,7 @@
       "itemCode": "JY020034",
       "itemName": "β2微球蛋白",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 0,
       "remark": "",
       "inputCode": "肾功类/SGL",
@@ -423,7 +423,7 @@
       "itemCode": "JY020040",
       "itemName": "淀粉酶",
       "applyFormCode": "14243",
-      "sample": "全血,尿液,腹水,胸水",
+      "sample": "全血,尿液",
       "isEmergency": 1,
       "remark": "",
       "inputCode": "胰腺系列/YXXL",
@@ -543,7 +543,7 @@
       "itemCode": "JY020056",
       "itemName": "氯",
       "applyFormCode": "14243",
-      "sample": "全血,尿液,脑脊液",
+      "sample": "全血,尿液",
       "isEmergency": 1,
       "remark": "",
       "inputCode": "电解质/DJZ",
@@ -643,7 +643,7 @@
       "itemCode": "JY020066",
       "itemName": "丙氨酸氨基转移酶",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 1,
       "remark": "",
       "inputCode": "肝功类/GGL",
@@ -653,7 +653,7 @@
       "itemCode": "JY020067",
       "itemName": "天冬氨酸氨基转移酶",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 1,
       "remark": "",
       "inputCode": "肝功类/GGL",
@@ -753,7 +753,7 @@
       "itemCode": "JY020077",
       "itemName": "乳酸脱氢酶",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 0,
       "remark": "",
       "inputCode": "肝功类,心肌系列/GGL,XJXL",
@@ -763,7 +763,7 @@
       "itemCode": "JY020078",
       "itemName": "葡萄糖",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 1,
       "remark": "",
       "inputCode": "糖代谢/TDX",
@@ -913,7 +913,7 @@
       "itemCode": "JY020094",
       "itemName": "肌酸激酶",
       "applyFormCode": "14243",
-      "sample": "全血,脑脊液",
+      "sample": "全血",
       "isEmergency": 1,
       "remark": "",
       "inputCode": "心肌系列/XJXL",
@@ -2238,6 +2238,16 @@
       "remark": "定量   干式荧光免疫法",
       "inputCode": "",
       "sortNo": "9904"
+    },
+    {
+      "itemCode": "JY040115",
+      "itemName": "抗肺炎衣原体抗体IgM（定量）",
+      "applyFormCode": "14242",
+      "sample": "全血",
+      "isEmergency": 0,
+      "remark": "定量  化学发光法",
+      "inputCode": "感染类,上呼感染类/GRL,SHGRL",
+      "sortNo": "1403"
     },
     {
       "itemCode": "JY040116",
@@ -3994,16 +4004,6 @@
       "itemName": "新生儿遗传代谢病检测",
       "applyFormCode": "14253",
       "sample": "干血片",
-      "isEmergency": 0,
-      "remark": "",
-      "inputCode": "",
-      "sortNo": "70001"
-    },
-    {
-      "itemCode": "JY070121",
-      "itemName": "6种肺侵袭性真菌核酸联合检测",
-      "applyFormCode": "14253",
-      "sample": "全血",
       "isEmergency": 0,
       "remark": "",
       "inputCode": "",
@@ -8321,6 +8321,18 @@
       ],
       "sum": 280.0
     },
+    "JY040115": {
+      "details": [
+        {
+          "detailCode": "250403076",
+          "detailName": "肺炎衣原体抗体检测",
+          "price": 30.0,
+          "count": 1.0,
+          "total": 30.0
+        }
+      ],
+      "sum": 30.0
+    },
     "JY040116": {
       "details": [
         {
@@ -8394,6 +8406,18 @@
         }
       ],
       "sum": 144.0
+    },
+    "JY040128": {
+      "details": [
+        {
+          "detailCode": "250403001a",
+          "detailName": "甲型肝炎抗体定量测定(Anti-HAV)",
+          "price": 38.0,
+          "count": 1.0,
+          "total": 38.0
+        }
+      ],
+      "sum": 38.0
     },
     "JY050001": {
       "details": [
@@ -10555,6 +10579,30 @@
       ],
       "sum": 4.5
     },
+    "JY060070": {
+      "details": [
+        {
+          "detailCode": "250104016",
+          "detailName": "胃液常规检查",
+          "price": 4.5,
+          "count": 1.0,
+          "total": 4.5
+        }
+      ],
+      "sum": 4.5
+    },
+    "JY060071": {
+      "details": [
+        {
+          "detailCode": "250103002a",
+          "detailName": "隐血试验(OB)",
+          "price": 4.0,
+          "count": 1.0,
+          "total": 4.0
+        }
+      ],
+      "sum": 4.0
+    },
     "JY070002": {
       "details": [
         {
@@ -11278,18 +11326,6 @@
         }
       ],
       "sum": 350.0
-    },
-    "JY070121": {
-      "details": [
-        {
-          "detailCode": "250403065a",
-          "detailName": "各类病原体DNA定量检测",
-          "price": 85.0,
-          "count": 6.0,
-          "total": 510.0
-        }
-      ],
-      "sum": 510.0
     },
     "JY070125": {
       "details": [
@@ -24355,7 +24391,7 @@
       {
         "groupId": "G004",
         "chargeItemId": "LIS02485",
-        "testItemId": "5429",
+        "testItemId": "8681",
         "itemSort": "B001"
       },
       {
@@ -40870,6 +40906,12 @@
         "testItemId": "8680",
         "testItemCode": null,
         "chineseName": "白细胞特异性和组织相容性抗体",
+        "itemDes": null
+      },
+      {
+        "testItemId": "8681",
+        "testItemCode": "anti-HAV",
+        "chineseName": "抗甲型肝炎病毒抗体IgM",
         "itemDes": null
       }
     ]
