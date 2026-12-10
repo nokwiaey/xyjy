@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "note": "本文件由 generate_item_changes.py 自动生成，请勿手工编辑。recordedAt 为脚本检测时间（用 --backfill-git 补齐的记录为 git 提交时间），exportTime 为 item.json 的导出时间；两者都不等于项目实际发生变更的时间，变更只可能发生在 prevExportTime 与 exportTime 之间。",
- "generatedAt": "2026-11-29 16:55:32",
- "lastCheckedAt": "2026-11-29 16:55:32",
- "lastExportTime": "2026-11-29T16:49:38.888183",
- "lastChangeAt": "2026-11-29 16:55:32",
- "recordCount": 18,
+ "generatedAt": "2026-12-10 16:35:29",
+ "lastCheckedAt": "2026-12-10 16:35:29",
+ "lastExportTime": "2026-12-10T15:53:11.280161",
+ "lastChangeAt": "2026-12-10 16:35:29",
+ "recordCount": 19,
  "categories": [
   {
    "key": "item",
@@ -25,6 +25,103 @@
   }
  ],
  "records": [
+  {
+   "id": "20261210-163529",
+   "recordedAt": "2026-12-10 16:35:29",
+   "exportTime": "2026-12-10T15:53:11.280161",
+   "prevExportTime": "2026-11-29T16:49:38.888183",
+   "version": "2.2.0",
+   "prevVersion": "2.2.0",
+   "stats": {
+    "total": 2,
+    "add": 0,
+    "remove": 1,
+    "update": 1,
+    "item": 2,
+    "price": 0,
+    "lis": 0,
+    "form": 0
+   },
+   "changes": [
+    {
+     "kind": "item_removed",
+     "category": "item",
+     "level": "remove",
+     "title": "JY020006 肝功6项",
+     "fields": [
+      {
+       "label": "项目编码",
+       "value": "JY020006"
+      },
+      {
+       "label": "项目名称",
+       "value": "肝功6项"
+      },
+      {
+       "label": "申请单",
+       "value": "14243 生化室"
+      },
+      {
+       "label": "标本类型",
+       "value": "全血"
+      },
+      {
+       "label": "急诊项目",
+       "value": "是"
+      },
+      {
+       "label": "输入码",
+       "value": "肝功类/GGL"
+      },
+      {
+       "label": "排序号",
+       "value": "102"
+      },
+      {
+       "label": "收费合计",
+       "value": "22"
+      },
+      {
+       "label": "收费明细",
+       "value": "250301001 血清总蛋白测定｜单价 3｜数量 1｜金额 3"
+      },
+      {
+       "label": "收费明细",
+       "value": "250301002 血清白蛋白测定｜单价 3｜数量 1｜金额 3"
+      },
+      {
+       "label": "收费明细",
+       "value": "250305001 血清总胆红素测定｜单价 4｜数量 1｜金额 4"
+      },
+      {
+       "label": "收费明细",
+       "value": "250305002 血清直接胆红素测定｜单价 4｜数量 1｜金额 4"
+      },
+      {
+       "label": "收费明细",
+       "value": "250305007 血清丙氨酸氨基转移酶测定｜单价 3.5｜数量 1｜金额 3.5"
+      },
+      {
+       "label": "收费明细",
+       "value": "250305008 血清天门冬氨酸氨基转移酶测定｜单价 4.5｜数量 1｜金额 4.5"
+      }
+     ]
+    },
+    {
+     "kind": "item_modified",
+     "category": "item",
+     "level": "update",
+     "title": "JY010027 肺炎支原体核酸及脑要突变位点检测",
+     "fields": [
+      {
+       "label": "项目名称",
+       "from": "肺炎支原体核酸及脑要突变位点检测",
+       "to": "肺炎支原体核酸及耐药突变位点检测"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "20261129-165532",
    "recordedAt": "2026-11-29 16:55:32",
