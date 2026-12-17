@@ -1,6 +1,6 @@
 {
   "version": "2.2.0",
-  "exportTime": "2026-12-10T15:53:11.280161",
+  "exportTime": "2026-12-17T14:46:18.202171",
   "applyForms": [
     {
       "applyFormCode": "14239",
@@ -1068,46 +1068,6 @@
       "remark": null,
       "inputCode": "高血压系列/GXYXL",
       "sortNo": "1101"
-    },
-    {
-      "itemCode": "JY020113",
-      "itemName": "肝癌三联检",
-      "applyFormCode": "14243",
-      "sample": "全血",
-      "isEmergency": 0,
-      "remark": "",
-      "inputCode": "肝纤系列/GXXL",
-      "sortNo": "1310"
-    },
-    {
-      "itemCode": "JY020114",
-      "itemName": "甲胎蛋白测定（AFP）",
-      "applyFormCode": "14243",
-      "sample": "全血",
-      "isEmergency": 0,
-      "remark": "",
-      "inputCode": "肝纤系列/GXXL",
-      "sortNo": "1307"
-    },
-    {
-      "itemCode": "JY020115",
-      "itemName": "甲胎蛋白异质体测定（AFP-L3）",
-      "applyFormCode": "14243",
-      "sample": "全血",
-      "isEmergency": 0,
-      "remark": "",
-      "inputCode": "肝纤系列/GXXL",
-      "sortNo": "1308"
-    },
-    {
-      "itemCode": "JY020116",
-      "itemName": "高尔基体蛋白73测量",
-      "applyFormCode": "14243",
-      "sample": "全血",
-      "isEmergency": 0,
-      "remark": "",
-      "inputCode": "肝纤系列/GXXL",
-      "sortNo": "1309"
     },
     {
       "itemCode": "JY020117",
@@ -5884,61 +5844,6 @@
         }
       ],
       "sum": 21.0
-    },
-    "JY020113": {
-      "details": [
-        {
-          "detailCode": "250404002a",
-          "detailName": "甲胎蛋白测定(AFP)",
-          "price": 35.0,
-          "count": 1.0,
-          "total": 35.0
-        },
-        {
-          "detailCode": "250404027",
-          "detailName": "甲胎蛋白异质体测定",
-          "price": 130.0,
-          "count": 1.0,
-          "total": 130.0
-        }
-      ],
-      "sum": 165.0
-    },
-    "JY020114": {
-      "details": [
-        {
-          "detailCode": "250404002a",
-          "detailName": "甲胎蛋白测定(AFP)",
-          "price": 35.0,
-          "count": 1.0,
-          "total": 35.0
-        }
-      ],
-      "sum": 35.0
-    },
-    "JY020115": {
-      "details": [
-        {
-          "detailCode": "250404027",
-          "detailName": "甲胎蛋白异质体测定",
-          "price": 130.0,
-          "count": 1.0,
-          "total": 130.0
-        }
-      ],
-      "sum": 130.0
-    },
-    "JY020116": {
-      "details": [
-        {
-          "detailCode": "250404032",
-          "detailName": "高尔基体蛋白73（GP73）测定",
-          "price": 85.0,
-          "count": 1.0,
-          "total": 85.0
-        }
-      ],
-      "sum": 85.0
     },
     "JY020117": {
       "details": [
@@ -14004,6 +13909,12 @@
         "hisId": "JY040127"
       },
       {
+        "chargeItemId": "LIS0912",
+        "chineseName": "抗甲型肝炎病毒抗体IgM（定量）",
+        "charge": 38.0,
+        "hisId": "JY040128"
+      },
+      {
         "chargeItemId": "LIS0453",
         "chineseName": "游离三碘甲状原氨酸",
         "charge": 40.0,
@@ -19227,6 +19138,12 @@
       },
       {
         "groupId": "G001",
+        "chargeItemId": "LIS01043",
+        "testItemId": "5616",
+        "itemSort": "Z5616"
+      },
+      {
+        "groupId": "G001",
         "chargeItemId": "LIS0898",
         "testItemId": "5616",
         "itemSort": "Z5616"
@@ -24351,6 +24268,12 @@
       },
       {
         "groupId": "G004",
+        "chargeItemId": "LIS0912",
+        "testItemId": "8681",
+        "itemSort": "B001"
+      },
+      {
+        "groupId": "G004",
         "chargeItemId": "LIS0974",
         "testItemId": "5429",
         "itemSort": "B001"
@@ -27028,6 +26951,12 @@
       {
         "groupId": "G005",
         "chargeItemId": "LIS087",
+        "testItemId": "5616",
+        "itemSort": "D018"
+      },
+      {
+        "groupId": "G005",
+        "chargeItemId": "LIS0898",
         "testItemId": "5616",
         "itemSort": "D018"
       },
