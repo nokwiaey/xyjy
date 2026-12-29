@@ -343,6 +343,11 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     display: block;
 }
 
+.detect-strip[data-state="muted"] .detect-spinner,
+.detect-strip[data-state="muted"] .detect-check {
+    display: none;
+}
+
 .route-list {
     display: flex;
     flex-direction: column;
@@ -441,6 +446,13 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     line-height: 1.5;
 }
 
+.route-badge.is-muted {
+    border: 1px solid var(--border);
+    color: var(--text-tertiary);
+    background: var(--surface-soft);
+    font-weight: 600;
+}
+
 .route-desc {
     color: var(--text-secondary);
     font-size: 12.8px;
@@ -502,6 +514,34 @@ html[data-theme="dark"] .theme-btn .icon-moon {
 
 .route-row.is-recommended:hover .route-go {
     background: var(--accent-hover);
+}
+
+.route-row.is-unavailable {
+    cursor: not-allowed;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.route-row.is-unavailable:hover {
+    border-color: transparent;
+    background: transparent;
+}
+
+.route-row.is-unavailable .route-icon,
+.route-row.is-unavailable .route-name,
+.route-row.is-unavailable .route-desc,
+.route-row.is-unavailable .route-go {
+    opacity: 0.42;
+}
+
+.route-row.is-unavailable:hover .route-go {
+    border-color: transparent;
+    background: transparent;
+}
+
+.route-row.is-unavailable:hover .route-go svg {
+    transform: none;
 }
 
 .local-note {
@@ -704,7 +744,7 @@ html[data-theme="dark"] .theme-btn .icon-moon {
                             <span class="route-name">医院内网线路</span>
                             <span class="route-badge" hidden>推荐</span>
                         </span>
-                        <span class="route-desc">医院内网用户使用 <span class="route-sep">·</span> <code>172.30.3.58:9991</code></span>
+                        <span class="route-desc">院内有线外网 / JYZX / JYZX-5G 可直连 <span class="route-sep">·</span> <code>172.30.3.58:9991</code></span>
                     </span>
                     <span class="route-go" aria-hidden="true">
                         <span class="route-go-label">进入</span>
@@ -727,7 +767,7 @@ html[data-theme="dark"] .theme-btn .icon-moon {
                             <span class="route-name">5G CPE 线路</span>
                             <span class="route-badge" hidden>推荐</span>
                         </span>
-                        <span class="route-desc">连接 5G CPE 内网时使用 <span class="route-sep">·</span> <code>192.168.8.5:9991</code></span>
+                        <span class="route-desc">XYJY / XYJY_5G 网络用户可直连 <span class="route-sep">·</span> <code>192.168.8.5:9991</code></span>
                     </span>
                     <span class="route-go" aria-hidden="true">
                         <span class="route-go-label">进入</span>
@@ -761,7 +801,7 @@ html[data-theme="dark"] .theme-btn .icon-moon {
             </nav>
         </section>
 
-        <p class="local-note">入口无需等待检测；只有在确认线路可用或识别到医院网络时才标记推荐，失败不影响使用。</p>
+        <p class="local-note">入口无需等待检测。系统通过公网 IP 识别医院网络，非医院网络时置灰医院内网线路；查询失败时所有入口仍可使用。</p>
     </main>
 
     <footer class="site-footer">
@@ -799,10 +839,11 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     }
 
     // ============================================================
-    // 后台线路检测
-    // 入口始终可用；只有确认线路可用或公网 IP 匹配医院出口时
-    // 才标记推荐。不按运营商猜测：5G CPE 的公网出口是动态的，
-    // 无法仅凭运营商判断访客是否连接在该 CPE 的局域网内。
+    // 后台网络识别
+    // 公网 IP 为医院固定出口时推荐医院内网线路；查到其他 IP 时
+    // 置灰并禁用医院内网线路，其余线路由用户自行选择。
+    // 查询失败时不禁用、不推荐，所有入口保持可用。
+    // 5G CPE 公网 IP 不固定，不按运营商猜测。
     // ============================================================
     var detectStrip = document.getElementById('detectStrip');
     var detectText = document.getElementById('detectText');
@@ -812,69 +853,38 @@ html[data-theme="dark"] .theme-btn .icon-moon {
         return;
     }
 
-    var PROBE_TIMEOUT = 4000;
     var IP_LOOKUP_TIMEOUT = 3500;
     var IP_LOOKUP_URLS = [
         'https://api.ipify.org?format=json',
         'https://ipwho.is/'
     ];
-    // 公网 IP -> 推荐线路。医院电信出口固定，可用于识别医院网络。
-    // 如果 5G CPE 以后有固定公网 IP，可按同样格式追加 routeId: 'cpe'。
+    // 公网 IP -> 推荐线路。医院电信出口固定为 117.35.24.98。
     var PUBLIC_IP_ROUTES = {
         '117.35.24.98': {
             routeId: 'hospital',
             message: '已识别到医院网络，推荐使用医院内网线路'
         }
     };
+    // 非医院网络时置灰并禁用的线路
+    var HOSPITAL_ROUTE_ID = 'hospital';
 
-    function isMixedContentBlocked(parsedUrl) {
-        return window.location.protocol === 'https:' && parsedUrl.protocol === 'http:';
-    }
-
-    var routes = [];
     var routesById = {};
-    var canFullyVerify = true;
-
-    rows.forEach(function (row, index) {
-        var nameElement = row.querySelector('.route-name');
-        var route = {
-            row: row,
-            index: index,
-            id: row.getAttribute('data-route-id') || '',
-            url: '',
-            name: nameElement ? nameElement.textContent.trim() : '',
-            badge: row.querySelector('.route-badge')
-        };
-
-        if (route.id && !routesById[route.id]) {
-            routesById[route.id] = route;
-        }
-
-        var parsedUrl;
-        try {
-            parsedUrl = new URL(row.href, window.location.href);
-        } catch (error) {
-            canFullyVerify = false;
-            routes.push(route);
+    rows.forEach(function (row) {
+        var id = row.getAttribute('data-route-id') || '';
+        if (!id || routesById[id]) {
             return;
         }
-
-        route.url = parsedUrl.href;
-        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
-            canFullyVerify = false;
-        } else if (isMixedContentBlocked(parsedUrl)) {
-            canFullyVerify = false;
-        }
-        routes.push(route);
+        var nameElement = row.querySelector('.route-name');
+        routesById[id] = {
+            row: row,
+            name: nameElement ? nameElement.textContent.trim() : id,
+            badge: row.querySelector('.route-badge')
+        };
     });
 
-    function markRecommended(route, message) {
-        route.row.classList.add('is-recommended');
-        if (route.badge) {
-            route.badge.hidden = false;
-        }
+    function showDetection(state, message) {
         detectStrip.hidden = false;
-        detectStrip.dataset.state = 'found';
+        detectStrip.dataset.state = state;
         detectText.textContent = message;
     }
 
@@ -882,51 +892,30 @@ html[data-theme="dark"] .theme-btn .icon-moon {
         detectStrip.hidden = true;
     }
 
-    function probe(route) {
-        var controller = new AbortController();
-        var startedAt = performance.now();
-        var timer = window.setTimeout(function () {
-            controller.abort();
-        }, PROBE_TIMEOUT);
-
-        return window.fetch(route.url, {
-            mode: 'no-cors',
-            method: 'GET',
-            cache: 'no-store',
-            credentials: 'omit',
-            redirect: 'follow',
-            referrerPolicy: 'no-referrer',
-            signal: controller.signal
-        }).then(function () {
-            var elapsed = Math.max(1, Math.round(performance.now() - startedAt));
-            // no-cors 响应读不到正文，拿到响应头就结束请求
-            controller.abort();
-            return { route: route, ms: elapsed };
-        }).catch(function () {
-            return null;
-        }).finally(function () {
-            window.clearTimeout(timer);
-        });
+    function recommendRoute(route, message) {
+        route.row.classList.add('is-recommended');
+        if (route.badge) {
+            route.badge.hidden = false;
+            route.badge.textContent = '推荐';
+            route.badge.classList.remove('is-muted');
+        }
+        showDetection('found', message);
     }
 
-    function startProbeCheck() {
-        detectStrip.hidden = false;
-        detectStrip.dataset.state = 'checking';
-        detectText.textContent = '正在后台检测更合适的线路…';
+    function disableHospitalRoute(route) {
+        route.row.classList.remove('is-recommended');
+        route.row.classList.add('is-unavailable');
+        route.row.setAttribute('aria-disabled', 'true');
+        route.row.setAttribute('aria-label', route.name + '，当前网络不可用');
+        route.row.setAttribute('tabindex', '-1');
+        route.row.removeAttribute('href');
 
-        Promise.all(routes.map(probe)).then(function (results) {
-            var reachable = results.filter(Boolean).sort(function (a, b) {
-                return a.ms - b.ms || a.route.index - b.route.index;
-            });
-
-            if (!reachable.length) {
-                clearDetection();
-                return;
-            }
-
-            var best = reachable[0];
-            markRecommended(best.route, '后台检测完成，已标记推荐线路：' + best.route.name);
-        }).catch(clearDetection);
+        if (route.badge) {
+            route.badge.hidden = false;
+            route.badge.textContent = '当前网络不可用';
+            route.badge.classList.add('is-muted');
+        }
+        showDetection('muted', '当前不在医院网络，医院内网线路已置灰');
     }
 
     function fetchPublicIp(url) {
@@ -957,9 +946,7 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     }
 
     function startIpCheck() {
-        detectStrip.hidden = false;
-        detectStrip.dataset.state = 'checking';
-        detectText.textContent = '正在后台识别当前网络…';
+        showDetection('checking', '正在后台识别当前网络…');
 
         var lookupIndex = 0;
 
@@ -969,44 +956,40 @@ html[data-theme="dark"] .theme-btn .icon-moon {
                 return;
             }
 
-            var url = IP_LOOKUP_URLS[lookupIndex++];
-            fetchPublicIp(url).then(function (ip) {
+            fetchPublicIp(IP_LOOKUP_URLS[lookupIndex++]).then(function (ip) {
                 if (!ip) {
                     tryLookup();
                     return;
                 }
 
                 var hint = PUBLIC_IP_ROUTES[ip];
-                var route = hint && routesById[hint.routeId];
-                if (!route) {
-                    clearDetection();
+                if (hint) {
+                    var route = routesById[hint.routeId];
+                    if (route) {
+                        recommendRoute(route, hint.message);
+                    } else {
+                        clearDetection();
+                    }
                     return;
                 }
 
-                markRecommended(route, hint.message);
+                var hospitalRoute = routesById[HOSPITAL_ROUTE_ID];
+                if (hospitalRoute) {
+                    disableHospitalRoute(hospitalRoute);
+                } else {
+                    clearDetection();
+                }
             }).catch(tryLookup);
         }
 
         tryLookup();
     }
 
-    function beginBackgroundCheck() {
-        if (canFullyVerify) {
-            startProbeCheck();
-            return;
-        }
-
-        // HTTPS 页面无法探测 HTTP 线路，改用固定公网出口做院区识别
-        if (Object.keys(PUBLIC_IP_ROUTES).length) {
-            startIpCheck();
-        }
-    }
-
-    // 等首屏渲染完成后再在后台开始，入口无需等待检测
+    // 等首屏渲染完成后再在后台查询，入口无需等待识别
     if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(beginBackgroundCheck, { timeout: 800 });
+        window.requestIdleCallback(startIpCheck, { timeout: 800 });
     } else {
-        window.setTimeout(beginBackgroundCheck, 300);
+        window.setTimeout(startIpCheck, 300);
     }
 })();
 </script>
