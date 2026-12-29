@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>文档中心 · 智能入口 | 星元检验工具箱</title>
-<meta name="description" content="星元医院文档中心智能入口，自动检测院内主线路、院内备用线路与互联网线路，推荐可用入口并一键打开。">
+<title>文档中心 | 星元检验工具箱</title>
+<meta name="description" content="星元医院文档中心入口，提供医院内网、5G CPE 和互联网三条访问线路，一键进入。">
 <meta name="theme-color" content="#1a5fb4">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script>
@@ -28,35 +28,25 @@
     color-scheme: light;
     --bg: #f2f6fc;
     --glow-1: rgba(53, 132, 228, 0.16);
-    --glow-2: rgba(26, 173, 190, 0.11);
+    --glow-2: rgba(26, 173, 190, 0.1);
     --grid-color: rgba(22, 58, 107, 0.055);
-    --surface: rgba(255, 255, 255, 0.82);
+    --surface: rgba(255, 255, 255, 0.84);
     --surface-soft: #f4f7fc;
+    --row-hover: rgba(26, 95, 180, 0.045);
     --text: #11213a;
     --text-secondary: #526279;
     --text-tertiary: #7a889c;
     --border: rgba(17, 42, 77, 0.08);
-    --border-strong: rgba(17, 42, 77, 0.16);
+    --border-strong: rgba(17, 42, 77, 0.15);
     --accent: #1a5fb4;
     --accent-hover: #154f97;
-    --accent-border: rgba(26, 95, 180, 0.36);
-    --accent-soft: rgba(26, 95, 180, 0.09);
+    --accent-border: rgba(26, 95, 180, 0.32);
+    --accent-soft: rgba(26, 95, 180, 0.075);
+    --accent-soft-hover: rgba(26, 95, 180, 0.11);
     --accent-shadow: rgba(26, 95, 180, 0.35);
     --on-accent: #ffffff;
-    --title-gradient-end: #12869a;
-    --launch-bg: linear-gradient(135deg, #123468 0%, #19529b 48%, #1e6a9d 100%);
     --success: #157a55;
-    --success-bg: rgba(21, 122, 85, 0.09);
-    --success-border: rgba(21, 122, 85, 0.18);
-    --danger: #b63a32;
-    --danger-bg: rgba(182, 58, 50, 0.08);
-    --danger-border: rgba(182, 58, 50, 0.16);
-    --warning-text: #85510b;
-    --warning-text-soft: #795a34;
-    --warning-bg: rgba(214, 139, 33, 0.09);
-    --warning-border: rgba(180, 115, 30, 0.23);
-    --shadow-card: 0 16px 40px -30px rgba(19, 52, 102, 0.35), 0 1px 2px rgba(19, 52, 102, 0.04);
-    --shadow-card-hover: 0 22px 50px -28px rgba(19, 52, 102, 0.4), 0 2px 4px rgba(19, 52, 102, 0.04);
+    --shadow-card: 0 28px 70px -42px rgba(19, 52, 102, 0.38), 0 2px 6px rgba(19, 52, 102, 0.04);
 }
 
 html[data-theme="dark"] {
@@ -65,33 +55,23 @@ html[data-theme="dark"] {
     --glow-1: rgba(52, 120, 220, 0.18);
     --glow-2: rgba(24, 150, 170, 0.1);
     --grid-color: rgba(160, 196, 255, 0.045);
-    --surface: rgba(17, 28, 48, 0.8);
-    --surface-soft: rgba(255, 255, 255, 0.045);
+    --surface: rgba(17, 28, 48, 0.82);
+    --surface-soft: rgba(255, 255, 255, 0.05);
+    --row-hover: rgba(120, 177, 255, 0.06);
     --text: #edf3fd;
     --text-secondary: #a7b6cb;
     --text-tertiary: #7f91a9;
     --border: rgba(184, 211, 255, 0.1);
-    --border-strong: rgba(184, 211, 255, 0.19);
+    --border-strong: rgba(184, 211, 255, 0.18);
     --accent: #78b1ff;
     --accent-hover: #91c0ff;
-    --accent-border: rgba(120, 177, 255, 0.4);
-    --accent-soft: rgba(120, 177, 255, 0.12);
+    --accent-border: rgba(120, 177, 255, 0.36);
+    --accent-soft: rgba(120, 177, 255, 0.09);
+    --accent-soft-hover: rgba(120, 177, 255, 0.14);
     --accent-shadow: rgba(58, 127, 224, 0.5);
     --on-accent: #071326;
-    --title-gradient-end: #57d2e3;
-    --launch-bg: linear-gradient(135deg, #0e2a55 0%, #174a8a 50%, #14566e 100%);
     --success: #55d6a0;
-    --success-bg: rgba(52, 190, 138, 0.12);
-    --success-border: rgba(85, 214, 160, 0.22);
-    --danger: #ff958d;
-    --danger-bg: rgba(255, 122, 112, 0.1);
-    --danger-border: rgba(255, 149, 141, 0.2);
-    --warning-text: #ffd38c;
-    --warning-text-soft: #d9bd93;
-    --warning-bg: rgba(238, 168, 63, 0.1);
-    --warning-border: rgba(238, 184, 100, 0.22);
-    --shadow-card: 0 18px 44px -28px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
-    --shadow-card-hover: 0 24px 54px -28px rgba(0, 0, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.25);
+    --shadow-card: 0 30px 76px -40px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 html {
@@ -119,8 +99,8 @@ body::before {
     z-index: -2;
     pointer-events: none;
     background:
-        radial-gradient(56rem 36rem at 8% -10%, var(--glow-1), transparent 60%),
-        radial-gradient(42rem 30rem at 96% 2%, var(--glow-2), transparent 62%);
+        radial-gradient(52rem 34rem at 10% -12%, var(--glow-1), transparent 62%),
+        radial-gradient(40rem 28rem at 94% 0%, var(--glow-2), transparent 64%);
 }
 
 body::after {
@@ -133,8 +113,8 @@ body::after {
         linear-gradient(var(--grid-color) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
     background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 10%, transparent 72%);
-    mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 10%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 52% at 50% 0%, #000 10%, transparent 74%);
+    mask-image: radial-gradient(ellipse 72% 52% at 50% 0%, #000 10%, transparent 74%);
 }
 
 [hidden] {
@@ -146,7 +126,8 @@ body::after {
     color: var(--on-accent);
 }
 
-a, button {
+a,
+button {
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -163,8 +144,8 @@ button:focus-visible {
     z-index: 100;
     padding: 10px 16px;
     border-radius: 10px;
-    background: var(--accent);
     color: var(--on-accent);
+    background: var(--accent);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -176,7 +157,7 @@ button:focus-visible {
 }
 
 .page-shell {
-    width: min(1120px, 100%);
+    width: min(840px, 100%);
     margin: 0 auto;
     padding: 24px 28px 36px;
 }
@@ -187,19 +168,19 @@ button:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 54px;
+    margin-bottom: 52px;
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    border-radius: 12px;
     color: var(--text);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.01em;
     text-decoration: none;
-    border-radius: 12px;
 }
 
 .brand-mark {
@@ -234,11 +215,11 @@ button:focus-visible {
     border-radius: 50%;
     color: var(--text-secondary);
     background: var(--surface);
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 12px 26px -20px rgba(19, 52, 102, 0.45);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     cursor: pointer;
-    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .theme-btn:hover {
@@ -264,17 +245,18 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     display: none;
 }
 
-/* 标题区 */
+/* 标题 */
 .hero {
-    max-width: 800px;
     margin-bottom: 28px;
+    text-align: center;
 }
 
 .eyebrow {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     color: var(--accent);
     font-size: 11px;
     font-weight: 750;
@@ -290,379 +272,123 @@ html[data-theme="dark"] .theme-btn .icon-moon {
 
 .hero h1 {
     margin: 0;
-    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: var(--text);
+    font-size: clamp(2.8rem, 7vw, 3.75rem);
     font-weight: 780;
     line-height: 1.08;
-    letter-spacing: -0.04em;
-    color: var(--text);
+    letter-spacing: -0.035em;
     text-wrap: balance;
-}
-
-.hero h1 span {
-    display: inline-block;
-    margin-left: 0.18em;
-    color: var(--accent);
-    background: linear-gradient(110deg, var(--accent) 5%, var(--title-gradient-end) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
 .hero-lead {
-    max-width: 760px;
-    margin: 18px 0 0;
+    margin: 14px auto 0;
     color: var(--text-secondary);
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: 15.5px;
+    line-height: 1.75;
     text-wrap: pretty;
 }
 
-/* 主入口面板 */
-.launch-panel {
-    position: relative;
-    isolation: isolate;
+/* 线路入口 */
+.entry-card {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.detect-strip {
     display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-bottom: 18px;
-    padding: 32px 36px;
-    overflow: hidden;
-    border-radius: 28px;
-    color: #f5f9ff;
-    background: var(--launch-bg);
-    box-shadow: 0 28px 56px -30px rgba(17, 56, 112, 0.8), 0 2px 6px rgba(17, 56, 112, 0.12);
-}
-
-.launch-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 36px 36px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%, #000);
-    mask-image: linear-gradient(90deg, transparent, #000 55%, #000);
-}
-
-.launch-panel::after {
-    content: "";
-    position: absolute;
-    top: -150px;
-    right: -120px;
-    z-index: -1;
-    width: 440px;
-    height: 440px;
-    pointer-events: none;
-    background:
-        radial-gradient(circle, transparent 0 25%, rgba(255, 255, 255, 0.075) 25.4% 26%, transparent 26.4% 42%, rgba(255, 255, 255, 0.055) 42.4% 43%, transparent 43.4% 60%, rgba(255, 255, 255, 0.045) 60.4% 61%, transparent 61.4%),
-        radial-gradient(circle at 50% 50%, rgba(100, 213, 238, 0.25), transparent 62%);
-}
-
-.launch-icon {
-    position: relative;
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    width: 74px;
-    height: 74px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 22px;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    transition: background-color 0.25s ease;
-}
-
-.launch-icon svg {
-    width: 34px;
-    height: 34px;
-}
-
-.launch-icon::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border: 1px solid rgba(139, 227, 255, 0.65);
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.launch-panel.is-checking .launch-icon::after {
-    animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.launch-panel.is-ready .launch-icon {
-    background: rgba(255, 255, 255, 0.16);
-}
-
-.launch-copy {
-    flex: 1;
-    min-width: 0;
-}
-
-.launch-status {
-    min-width: 0;
-}
-
-.launch-kicker {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 9px;
-    color: rgba(227, 241, 255, 0.82);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-}
-
-.kicker-dot {
-    flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #8be3ff;
-    box-shadow: 0 0 0 4px rgba(139, 227, 255, 0.14);
-}
-
-.launch-panel.is-checking .kicker-dot {
-    animation: pulse-dot 1.4s ease-in-out infinite;
-}
-
-.launch-panel.is-ready .kicker-dot {
-    background: #74e6b8;
-    box-shadow: 0 0 0 4px rgba(116, 230, 184, 0.14);
-}
-
-.launch-copy h2 {
-    margin: 0;
-    color: #ffffff;
-    font-size: clamp(22px, 2.6vw, 30px);
-    font-weight: 720;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
-
-.launch-hint {
-    min-height: 24px;
-    margin: 10px 0 0;
-    color: rgba(226, 239, 255, 0.82);
-    font-size: 14px;
-    line-height: 1.75;
-}
-
-.launch-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.btn {
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 46px;
-    padding: 0 20px;
-    border-radius: 14px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-}
-
-.btn svg {
-    width: 17px;
-    height: 17px;
-}
-
-.btn-primary {
-    color: #153e78;
-    background: #ffffff;
-    box-shadow: 0 12px 26px -14px rgba(2, 14, 38, 0.8);
-}
-
-.btn-primary:hover {
-    background: #f3f8ff;
-    transform: translateY(-1px);
-}
-
-.btn-primary:active {
-    transform: translateY(0);
-}
-
-.btn-ghost {
-    color: #eef6ff;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.btn-ghost:hover:not(:disabled) {
-    border-color: rgba(255, 255, 255, 0.4);
-    background: rgba(255, 255, 255, 0.15);
-}
-
-.btn-ghost:disabled {
-    opacity: 0.55;
-    cursor: default;
-}
-
-.launch-panel a:focus-visible,
-.launch-panel button:focus-visible {
-    outline-color: #bde6ff;
-}
-
-/* HTTPS 降级提示 */
-.notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin: 0 0 18px;
-    padding: 14px 16px;
-    border: 1px solid var(--warning-border);
-    border-radius: 16px;
-    color: var(--warning-text);
-    background: var(--warning-bg);
-}
-
-.notice-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
-    background: rgba(161, 92, 7, 0.12);
-}
-
-.notice-icon svg {
-    width: 17px;
-    height: 17px;
-}
-
-.notice strong {
-    display: block;
-    margin-bottom: 2px;
-    font-size: 13.5px;
-    line-height: 1.5;
-}
-
-.notice p {
-    margin: 0;
-    color: var(--warning-text-soft);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* 线路列表 */
-.routes-section {
-    margin-top: 30px;
-}
-
-.section-heading {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 16px;
-}
-
-.section-heading h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: 20px;
-    font-weight: 750;
-    letter-spacing: -0.01em;
-}
-
-.section-heading > div {
-    min-width: 0;
-}
-
-.section-heading p {
-    margin: 6px 0 0;
+    gap: 8px;
+    min-height: 34px;
+    padding: 6px 12px 0;
     color: var(--text-tertiary);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.route-count {
-    flex: 0 0 auto;
-    padding: 6px 11px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text-secondary);
-    background: var(--surface);
     font-size: 12px;
-    font-weight: 600;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    line-height: 1.6;
+    text-align: center;
 }
 
-.route-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+.detect-strip[data-state="found"] {
+    color: var(--accent);
 }
 
-#routeList:empty {
+.detect-spinner {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    opacity: 0.75;
+    animation: spin 0.8s linear infinite;
+}
+
+.detect-check {
+    display: none;
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    color: var(--success);
+}
+
+.detect-strip[data-state="found"] .detect-spinner {
     display: none;
 }
 
-.route-card {
-    position: relative;
+.detect-strip[data-state="found"] .detect-check {
+    display: block;
+}
+
+.route-list {
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    background: var(--surface);
-    box-shadow: var(--shadow-card);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    gap: 3px;
 }
 
-.route-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-card-hover);
-}
-
-.route-card.is-recommended {
-    border-color: var(--accent-border);
-    box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-card);
-}
-
-.route-card.is-recommended:hover {
-    box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-card-hover);
-}
-
-.route-top {
+.route-row {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.route-row:hover {
+    border-color: var(--border);
+    background: var(--row-hover);
+}
+
+.route-row:focus-visible {
+    outline-offset: 2px;
+}
+
+.route-row.is-recommended {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    box-shadow: 0 12px 28px -24px var(--accent-shadow);
+}
+
+.route-row.is-recommended:hover {
+    background: var(--accent-soft-hover);
 }
 
 .route-icon {
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     color: var(--text-secondary);
     background: var(--surface-soft);
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -673,238 +399,119 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     height: 22px;
 }
 
-.route-card.is-recommended .route-icon {
+.route-row.is-recommended .route-icon {
     border-color: transparent;
     color: var(--on-accent);
     background: var(--accent);
     box-shadow: 0 10px 20px -10px var(--accent-shadow);
 }
 
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 27px;
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text-secondary);
-    background: var(--surface-soft);
-    font-size: 11.5px;
-    font-weight: 650;
-    line-height: 1.3;
-    white-space: nowrap;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+.route-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
 }
 
-.status-dot {
-    flex: 0 0 auto;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.9;
-}
-
-.route-card[data-state="checking"] .status-dot {
-    animation: pulse-dot 1.2s ease-in-out infinite;
-}
-
-.route-card[data-state="reachable"] .status-badge {
-    color: var(--success);
-    border-color: var(--success-border);
-    background: var(--success-bg);
-}
-
-.route-card[data-state="failed"] .status-badge {
-    color: var(--danger);
-    border-color: var(--danger-border);
-    background: var(--danger-bg);
-}
-
-.route-card[data-state="blocked"] .status-badge {
-    color: var(--warning-text);
-    border-color: var(--warning-border);
-    background: var(--warning-bg);
-}
-
-.route-title-row {
+.route-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 4px;
 }
 
 .route-name {
-    margin: 0;
     color: var(--text);
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 720;
+    line-height: 1.4;
     letter-spacing: -0.005em;
 }
 
-.recommend-chip {
+.route-badge {
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border: 1px solid var(--accent-border);
     border-radius: 999px;
-    color: var(--accent);
-    background: var(--accent-soft);
-    font-size: 11px;
+    color: var(--on-accent);
+    background: var(--accent);
+    font-size: 10.5px;
     font-weight: 700;
     line-height: 1.5;
 }
 
 .route-desc {
-    min-height: 42px;
-    margin: 0;
     color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1.65;
+    font-size: 12.8px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
-.route-address {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 16px 0;
-    padding: 9px 11px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    color: var(--text-secondary);
-    background: var(--surface-soft);
+.route-sep {
+    margin: 0 2px;
+    color: var(--text-tertiary);
+    opacity: 0.75;
+}
+
+.route-desc code {
+    color: var(--text-tertiary);
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-size: 12px;
-}
-
-.address-host {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.protocol-tag {
-    flex: 0 0 auto;
-    padding: 3px 6px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text-tertiary);
-    background: var(--surface);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-}
-
-.route-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-}
-
-.route-note {
-    color: var(--text-tertiary);
     font-size: 11.5px;
-    line-height: 1.5;
 }
 
-.route-open {
+.route-go {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 6px;
+    min-width: 64px;
     min-height: 38px;
-    margin-right: -8px;
-    padding: 0 8px;
-    border-radius: 10px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
     color: var(--accent);
     font-size: 13px;
     font-weight: 700;
-    text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.18s ease, color 0.18s ease, padding 0.18s ease, margin 0.18s ease;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.route-open svg {
+.route-go svg {
     width: 15px;
     height: 15px;
     transition: transform 0.18s ease;
 }
 
-.route-open:hover svg {
+.route-row:hover .route-go {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
+
+.route-row:hover .route-go svg {
     transform: translate(2px, -2px);
 }
 
-.route-card.is-recommended .route-open {
-    min-height: 38px;
-    margin-right: 0;
-    padding: 0 14px;
+.route-row.is-recommended .route-go {
+    border-color: transparent;
     color: var(--on-accent);
     background: var(--accent);
     box-shadow: 0 8px 18px -12px var(--accent-shadow);
 }
 
-.route-card.is-recommended .route-open:hover {
+.route-row.is-recommended:hover .route-go {
     background: var(--accent-hover);
 }
 
-.empty-state {
-    margin: 0;
-    padding: 20px;
-    border: 1px dashed var(--border-strong);
-    border-radius: 18px;
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.noscript-links {
-    display: grid;
-    gap: 10px;
-    margin-top: 14px;
-}
-
-.noscript-links p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.noscript-links a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    color: var(--accent);
-    background: var(--surface);
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
 .local-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    margin: 18px 2px 0;
+    margin: 18px auto 0;
+    max-width: 620px;
     color: var(--text-tertiary);
     font-size: 12.5px;
     line-height: 1.75;
-}
-
-.local-note svg {
-    flex: 0 0 auto;
-    width: 15px;
-    height: 15px;
-    margin-top: 2px;
+    text-align: center;
+    text-wrap: pretty;
 }
 
 .site-footer {
@@ -913,8 +520,8 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 36px;
-    padding-top: 20px;
+    margin-top: 32px;
+    padding-top: 18px;
     border-top: 1px solid var(--border);
     color: var(--text-tertiary);
     font-size: 12.5px;
@@ -936,45 +543,19 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     color: var(--accent);
 }
 
-@keyframes pulse-dot {
-    0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.85);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1);
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
-@keyframes ping {
-    0% {
-        opacity: 0.65;
-        transform: scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(1.55);
-    }
-}
-
-@media (max-width: 920px) {
-    .route-list {
-        grid-template-columns: 1fr;
-    }
-
-    .route-desc {
-        min-height: 0;
-    }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 560px) {
     .page-shell {
-        padding: 18px 18px 28px;
+        padding: 18px 16px 28px;
     }
 
     .topbar {
-        margin-bottom: 38px;
+        margin-bottom: 40px;
     }
 
     .hero {
@@ -982,75 +563,74 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     }
 
     .hero-lead {
-        margin-top: 14px;
-        font-size: 15px;
+        font-size: 14.5px;
     }
 
-    .launch-panel {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        padding: 24px 22px;
-        border-radius: 24px;
+    .entry-card {
+        padding: 8px;
+        border-radius: 23px;
     }
 
-    .launch-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 18px;
+    .detect-strip {
+        min-height: 32px;
+        padding: 5px 8px 0;
+        font-size: 11.5px;
     }
 
-    .launch-icon svg {
-        width: 28px;
-        height: 28px;
+    .route-row {
+        gap: 12px;
+        padding: 14px 12px;
+        border-radius: 16px;
     }
 
-    .launch-copy h2 {
-        font-size: 22px;
+    .route-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
     }
 
-    .launch-hint {
-        font-size: 13.5px;
+    .route-icon svg {
+        width: 20px;
+        height: 20px;
     }
 
-    .launch-actions {
-        width: 100%;
-        margin-top: 18px;
+    .route-name {
+        font-size: 15.5px;
     }
 
-    .btn {
-        flex: 1 1 auto;
-        min-height: 47px;
-        padding: 0 16px;
+    .route-desc {
+        font-size: 12px;
     }
 
-    .btn-ghost {
-        flex: 0 0 auto;
+    .route-desc code {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
     }
 
-    .section-heading {
-        align-items: flex-start;
+    .route-sep {
+        display: none;
     }
 
-    .route-card {
-        padding: 18px;
-        border-radius: 20px;
+    .route-go {
+        min-width: 0;
+        min-height: 36px;
+        padding: 0 10px;
     }
 
-    .notice {
-        padding: 13px 14px;
-    }
-}
-
-@media (max-width: 380px) {
-    .hero h1 {
-        font-size: 2.15rem;
+    .route-go-label {
+        display: none;
     }
 
-    .hero h1 span {
-        margin-left: 0.08em;
+    .local-note {
+        margin-top: 15px;
+        padding: 0 6px;
+        font-size: 12px;
     }
 
+    .site-footer {
+        margin-top: 26px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1097,87 +677,96 @@ html[data-theme="dark"] .theme-btn .icon-moon {
     <main id="main">
         <section class="hero" aria-labelledby="pageTitle">
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>DOCUMENT CENTER</p>
-            <h1 id="pageTitle">文档中心<span>智能入口</span></h1>
-            <p class="hero-lead">同时检测 <span id="routeTotal">3</span> 条访问线路，优先推荐当前检测最快的一条。检测只在浏览器本地完成，不会上传数据。</p>
+            <h1 id="pageTitle">文档中心</h1>
+            <p class="hero-lead">选择当前可用的访问线路，一键进入。</p>
         </section>
 
-        <section class="launch-panel is-checking" id="launchPanel" aria-labelledby="primaryTitle" aria-busy="true">
-            <div class="launch-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <section class="entry-card" aria-label="文档中心访问线路">
+            <div class="detect-strip" id="detectStrip" role="status" aria-live="polite" hidden>
+                <span class="detect-spinner" aria-hidden="true"></span>
+                <svg class="detect-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9"/>
-                    <path d="M3 12h18"/>
-                    <path d="M12 3c2.8 3.1 2.8 14.9 0 18"/>
-                    <path d="M12 3c-2.8 3.1-2.8 14.9 0 18"/>
+                    <path d="m8 12 2.7 2.7L16.2 9"/>
                 </svg>
+                <span id="detectText">正在后台检测更合适的线路…</span>
             </div>
-            <div class="launch-copy">
-                <div class="launch-status" role="status" aria-live="polite" aria-atomic="true">
-                    <p class="launch-kicker"><span class="kicker-dot" aria-hidden="true"></span><span id="launchKicker">正在检测 · CHECKING</span></p>
-                    <h2 id="primaryTitle">正在寻找可用入口…</h2>
-                    <p class="launch-hint" id="primaryHint">正在检测线路，通常只需一两秒。</p>
-                </div>
-                <div class="launch-actions">
-                    <a class="btn btn-primary" id="primaryOpen" href="https://docs.dfly.site/" target="_blank" rel="noopener noreferrer">
-                        <span>一键打开文档中心</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+            <nav class="route-list" aria-label="选择文档中心访问线路">
+                <a class="route-row" data-route-id="hospital" href="http://172.30.3.58:9991/" target="_blank" rel="noopener noreferrer" aria-label="进入医院内网线路，172.30.3.58:9991（新窗口打开）">
+                    <span class="route-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 21V8.5L12 4l8 4.5V21"/>
+                            <path d="M9 21v-5h6v5M12 8.5v4M10 10.5h4M4 21h16"/>
+                        </svg>
+                    </span>
+                    <span class="route-copy">
+                        <span class="route-heading">
+                            <span class="route-name">医院内网线路</span>
+                            <span class="route-badge" hidden>推荐</span>
+                        </span>
+                        <span class="route-desc">医院内网用户使用 <span class="route-sep">·</span> <code>172.30.3.58:9991</code></span>
+                    </span>
+                    <span class="route-go" aria-hidden="true">
+                        <span class="route-go-label">进入</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M7 17 17 7M8 7h9v9"/>
                         </svg>
-                    </a>
-                    <button class="btn btn-ghost" id="retestBtn" type="button" disabled>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M3 12a9 9 0 0 1 15.4-6.4L21 8M21 3v5h-5"/>
-                            <path d="M21 12a9 9 0 0 1-15.4 6.4L3 16M3 21v-5h5"/>
+                    </span>
+                </a>
+
+                <a class="route-row" data-route-id="cpe" href="http://192.168.8.5:9991/" target="_blank" rel="noopener noreferrer" aria-label="进入 5G CPE 线路，192.168.8.5:9991（新窗口打开）">
+                    <span class="route-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="14" width="18" height="6" rx="2"/>
+                            <path d="M7 17h.01M11 17h.01"/>
+                            <path d="M8.5 10.5a5 5 0 0 1 7 0M6 8a8 8 0 0 1 12 0"/>
                         </svg>
-                        <span>重新检测</span>
-                    </button>
-                </div>
-            </div>
+                    </span>
+                    <span class="route-copy">
+                        <span class="route-heading">
+                            <span class="route-name">5G CPE 线路</span>
+                            <span class="route-badge" hidden>推荐</span>
+                        </span>
+                        <span class="route-desc">连接 5G CPE 内网时使用 <span class="route-sep">·</span> <code>192.168.8.5:9991</code></span>
+                    </span>
+                    <span class="route-go" aria-hidden="true">
+                        <span class="route-go-label">进入</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17 17 7M8 7h9v9"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <a class="route-row" data-route-id="internet" href="https://docs.dfly.site/" target="_blank" rel="noopener noreferrer" aria-label="进入互联网线路，docs.dfly.site（新窗口打开）">
+                    <span class="route-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7.5 18.5h10a3.5 3.5 0 0 0 .7-6.93 5.5 5.5 0 0 0-10.77-1.76A4.4 4.4 0 0 0 7.5 18.5Z"/>
+                            <path d="M9.5 14.8h5"/>
+                        </svg>
+                    </span>
+                    <span class="route-copy">
+                        <span class="route-heading">
+                            <span class="route-name">互联网线路</span>
+                            <span class="route-badge" hidden>推荐</span>
+                        </span>
+                        <span class="route-desc">任意网络均可尝试 <span class="route-sep">·</span> <code>docs.dfly.site</code></span>
+                    </span>
+                    <span class="route-go" aria-hidden="true">
+                        <span class="route-go-label">进入</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17 17 7M8 7h9v9"/>
+                        </svg>
+                    </span>
+                </a>
+            </nav>
         </section>
 
-        <div class="notice" id="httpsNotice" role="status" hidden>
-            <span class="notice-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 8v5M12 16.5v.1"/>
-                    <circle cx="12" cy="12" r="9"/>
-                </svg>
-            </span>
-            <div>
-                <strong>院内线路无法自动检测</strong>
-                <p>当前页面通过 HTTPS 打开，浏览器会拦截脚本对 HTTP 线路的探测。显示“无法自动检测”不代表线路不可用，请直接点击对应线路打开；在院内通过 HTTP 地址访问本页，可检测全部线路。</p>
-            </div>
-        </div>
-
-        <section class="routes-section" aria-labelledby="routesTitle">
-            <div class="section-heading">
-                <div>
-                    <h2 id="routesTitle">访问线路</h2>
-                    <p>每条线路都可直接打开，检测结果不影响手动选择。</p>
-                </div>
-                <span class="route-count" id="routeCount">3 条线路</span>
-            </div>
-            <div class="route-list" id="routeList"></div>
-            <noscript>
-                <div class="noscript-links">
-                    <p>当前浏览器已禁用 JavaScript，无法自动检测线路，但可以直接打开：</p>
-                    <a href="http://172.30.3.58:9991/" target="_blank" rel="noopener noreferrer"><span>院内主线路</span><span>172.30.3.58:9991 ↗</span></a>
-                    <a href="http://192.168.8.5:9991/" target="_blank" rel="noopener noreferrer"><span>院内备用线路</span><span>192.168.8.5:9991 ↗</span></a>
-                    <a href="https://docs.dfly.site/" target="_blank" rel="noopener noreferrer"><span>互联网线路</span><span>docs.dfly.site ↗</span></a>
-                </div>
-            </noscript>
-        </section>
-
-        <p class="local-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3 5 6v5.2c0 4.4 2.8 7.6 7 9.8 4.2-2.2 7-5.4 7-9.8V6l-7-3Z"/>
-                <path d="m9 12 2.1 2.1L15.2 10"/>
-            </svg>
-            <span>检测由浏览器在本地完成，仅向上述文档中心地址发起请求，不会上传或保存检测结果。受网络环境及浏览器安全策略影响，检测结果仅供参考。</span>
-        </p>
+        <p class="local-note">入口无需等待检测；只有在确认线路可用或识别到医院网络时才标记推荐，失败不影响使用。</p>
     </main>
 
     <footer class="site-footer">
         <a href="../index.html">← 返回工具箱</a>
-        <span>星元检验工具箱 · 文档中心智能入口</span>
+        <span>星元检验工具箱 · 文档中心</span>
     </footer>
 </div>
 
@@ -1185,375 +774,21 @@ html[data-theme="dark"] .theme-btn .icon-moon {
 (function () {
     'use strict';
 
-    // ============================================================
-    // 线路配置：修改这里即可增删或调整文档中心入口
-    // ============================================================
-    var ROUTES = [
-        {
-            id: 'lan',
-            name: '院内主线路',
-            url: 'http://172.30.3.58:9991/',
-            desc: '院内网络优先访问，响应更稳定',
-            icon: 'lan',
-            note: '内网访问'
-        },
-        {
-            id: 'lan-backup',
-            name: '院内备用线路',
-            url: 'http://192.168.8.5:9991/',
-            desc: '主线路繁忙或不可用时尝试',
-            icon: 'backup',
-            note: '内网备用'
-        },
-        {
-            id: 'internet',
-            name: '互联网线路',
-            url: 'https://docs.dfly.site/',
-            desc: '院内外均可访问，HTTPS 加密传输',
-            icon: 'cloud',
-            note: '公网访问'
-        }
-    ];
-
-    // 一条线路都未测通时，优先打开最近使用过的线路，否则打开默认线路
-    var DEFAULT_URL = 'https://docs.dfly.site/';
-    var PROBE_TIMEOUT = 4500;
-    var THEME_KEY = 'theme';
-    var LAST_ROUTE_KEY = 'doc-center-last-route';
-
-    var ICONS = {
-        lan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h4M11 17h4"/></svg>',
-        backup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.4 2.8 7.6 7 9.8 4.2-2.2 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg>',
-        cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18.5h10a3.5 3.5 0 0 0 .7-6.93 5.5 5.5 0 0 0-10.77-1.76A4.4 4.4 0 0 0 7.5 18.5Z"/><path d="M9.5 14.8h5"/></svg>',
-        arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
-    };
-
     var root = document.documentElement;
     var themeToggle = document.getElementById('themeToggle');
-    var launchPanel = document.getElementById('launchPanel');
-    var launchKicker = document.getElementById('launchKicker');
-    var primaryTitle = document.getElementById('primaryTitle');
-    var primaryHint = document.getElementById('primaryHint');
-    var primaryOpen = document.getElementById('primaryOpen');
-    var retestBtn = document.getElementById('retestBtn');
-    var routeList = document.getElementById('routeList');
-    var routeCount = document.getElementById('routeCount');
-    var routeTotal = document.getElementById('routeTotal');
-    var httpsNotice = document.getElementById('httpsNotice');
 
-    function escapeHtml(value) {
-        return String(value).replace(/[&<>"']/g, function (character) {
-            return {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            }[character];
-        });
-    }
-
-    function normaliseRoutes(rawRoutes) {
-        var usedIds = {};
-        return rawRoutes.reduce(function (list, rawRoute, index) {
-            try {
-                var parsed = new URL(rawRoute.url);
-                if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-                    return list;
-                }
-                var id = String(rawRoute.id || ('route-' + (index + 1)));
-                if (usedIds[id]) {
-                    id += '-' + index;
-                }
-                usedIds[id] = true;
-                list.push({
-                    id: id,
-                    name: String(rawRoute.name || parsed.host),
-                    url: parsed.href,
-                    desc: String(rawRoute.desc || ''),
-                    icon: String(rawRoute.icon || 'lan'),
-                    note: String(rawRoute.note || ''),
-                    index: list.length
-                });
-            } catch (error) {
-                // 忽略无法解析的地址，避免影响其他线路
-            }
-            return list;
-        }, []);
-    }
-
-    var routes = normaliseRoutes(ROUTES);
-    var cardRefs = {};
-    var controllers = [];
-    var checkSequence = 0;
-    var hasMixedContentRoutes = routes.some(function (route) {
-        return isMixedContentBlocked(route.url);
-    });
-
-    function isMixedContentBlocked(url) {
-        return window.location.protocol === 'https:' && new URL(url, window.location.href).protocol === 'http:';
-    }
-
-    function formatLatency(ms) {
-        return ms >= 1000 ? (ms / 1000).toFixed(1) + ' 秒' : Math.round(ms) + ' ms';
-    }
-
-    function readStorage(key) {
+    function writeTheme(theme) {
         try {
-            return localStorage.getItem(key);
+            localStorage.setItem('theme', theme);
         } catch (error) {
-            return null;
+            // 浏览器禁用本地存储时忽略即可
         }
-    }
-
-    function writeStorage(key, value) {
-        try {
-            localStorage.setItem(key, value);
-        } catch (error) {
-            // 私密模式或浏览器禁用本地存储时忽略即可
-        }
-    }
-
-    function rememberRoute(url) {
-        writeStorage(LAST_ROUTE_KEY, url);
-    }
-
-    function getSavedRoute() {
-        var savedUrl = readStorage(LAST_ROUTE_KEY);
-        if (!savedUrl) {
-            return null;
-        }
-        return routes.filter(function (route) {
-            return route.url === savedUrl;
-        })[0] || null;
-    }
-
-    function getFallbackRoute() {
-        var savedRoute = getSavedRoute();
-        if (savedRoute) {
-            return { route: savedRoute, source: 'saved' };
-        }
-        var defaultRoute = routes.filter(function (route) {
-            return route.url === DEFAULT_URL;
-        })[0] || routes[0];
-        return { route: defaultRoute, source: 'default' };
-    }
-
-    function iconSvg(name) {
-        return ICONS[name] || ICONS.lan;
-    }
-
-    function buildRouteCards() {
-        var fragment = document.createDocumentFragment();
-        cardRefs = {};
-
-        routes.forEach(function (route) {
-            var parsed = new URL(route.url);
-            var card = document.createElement('article');
-            card.className = 'route-card';
-            card.dataset.state = 'checking';
-            card.dataset.routeId = route.id;
-            card.innerHTML =
-                '<div class="route-top">' +
-                    '<span class="route-icon" aria-hidden="true">' + iconSvg(route.icon) + '</span>' +
-                    '<span class="status-badge"><span class="status-dot" aria-hidden="true"></span><span class="status-text">检测中</span></span>' +
-                '</div>' +
-                '<div class="route-title-row">' +
-                    '<h3 class="route-name">' + escapeHtml(route.name) + '</h3>' +
-                    '<span class="recommend-chip" hidden>推荐</span>' +
-                '</div>' +
-                '<p class="route-desc">' + escapeHtml(route.desc) + '</p>' +
-                '<div class="route-address">' +
-                    '<span class="address-host">' + escapeHtml(parsed.host) + '</span>' +
-                    '<span class="protocol-tag">' + escapeHtml(parsed.protocol.replace(':', '').toUpperCase()) + '</span>' +
-                '</div>' +
-                '<div class="route-card-footer">' +
-                    '<span class="route-note">' + escapeHtml(route.note) + '</span>' +
-                    '<a class="route-open" href="' + escapeHtml(route.url) + '" target="_blank" rel="noopener noreferrer" aria-label="打开' + escapeHtml(route.name) + '">' +
-                        '<span>打开</span>' + ICONS.arrow +
-                    '</a>' +
-                '</div>';
-
-            var openLink = card.querySelector('.route-open');
-            openLink.addEventListener('click', function () {
-                rememberRoute(route.url);
-            });
-
-            fragment.appendChild(card);
-            cardRefs[route.id] = {
-                card: card,
-                statusText: card.querySelector('.status-text'),
-                recommendChip: card.querySelector('.recommend-chip')
-            };
-        });
-
-        routeList.innerHTML = '';
-        routeList.appendChild(fragment);
-    }
-
-    function setPrimaryLink(route) {
-        primaryOpen.href = route.url;
-        primaryOpen.dataset.routeId = route.id;
-        primaryOpen.setAttribute('aria-label', '一键打开文档中心（' + route.name + '）');
-    }
-
-    function setCardsToChecking() {
-        routes.forEach(function (route) {
-            var refs = cardRefs[route.id];
-            if (!refs) {
-                return;
-            }
-            refs.card.dataset.state = 'checking';
-            refs.card.classList.remove('is-recommended');
-            refs.statusText.textContent = '检测中';
-            refs.recommendChip.hidden = true;
-        });
-    }
-
-    function setCardResult(routeId, result) {
-        var refs = cardRefs[routeId];
-        if (!refs) {
-            return;
-        }
-        refs.card.dataset.state = result.state;
-
-        if (result.state === 'reachable') {
-            refs.statusText.textContent = '可连接 · 约 ' + formatLatency(result.ms);
-        } else if (result.state === 'blocked') {
-            refs.statusText.textContent = '无法自动检测';
-        } else if (result.reason === 'timeout') {
-            refs.statusText.textContent = '连接超时';
-        } else {
-            refs.statusText.textContent = '未测通';
-        }
-    }
-
-    function probeRoute(route) {
-        if (isMixedContentBlocked(route.url)) {
-            return Promise.resolve({ state: 'blocked' });
-        }
-
-        var controller = new AbortController();
-        controllers.push(controller);
-        var timedOut = false;
-        var startedAt = performance.now();
-        var timer = window.setTimeout(function () {
-            timedOut = true;
-            controller.abort();
-        }, PROBE_TIMEOUT);
-
-        return fetch(route.url, {
-            mode: 'no-cors',
-            method: 'GET',
-            cache: 'no-store',
-            credentials: 'omit',
-            redirect: 'follow',
-            referrerPolicy: 'no-referrer',
-            signal: controller.signal
-        }).then(function () {
-            var elapsed = Math.max(1, Math.round(performance.now() - startedAt));
-            // no-cors 响应无法读取正文，拿到响应头后立即结束请求
-            controller.abort();
-            return { state: 'reachable', ms: elapsed };
-        }).catch(function () {
-            if (timedOut) {
-                return { state: 'failed', reason: 'timeout' };
-            }
-            return { state: 'failed', reason: 'network' };
-        }).finally(function () {
-            window.clearTimeout(timer);
-        });
-    }
-
-    function applyResults(results) {
-        var entries = results.map(function (result, index) {
-            return { route: routes[index], result: result };
-        });
-        var reachableEntries = entries.filter(function (entry) {
-            return entry.result.state === 'reachable';
-        }).sort(function (a, b) {
-            return a.result.ms - b.result.ms || a.route.index - b.route.index;
-        });
-        var recommended = reachableEntries[0] || null;
-        var blockedCount = entries.filter(function (entry) {
-            return entry.result.state === 'blocked';
-        }).length;
-
-        entries.forEach(function (entry) {
-            setCardResult(entry.route.id, entry.result);
-        });
-
-        launchPanel.classList.remove('is-checking');
-        launchPanel.setAttribute('aria-busy', 'false');
-        retestBtn.disabled = false;
-
-        if (recommended) {
-            var recommendedRefs = cardRefs[recommended.route.id];
-            if (recommendedRefs) {
-                recommendedRefs.card.classList.add('is-recommended');
-                recommendedRefs.recommendChip.hidden = false;
-            }
-            setPrimaryLink(recommended.route);
-            launchPanel.classList.add('is-ready');
-            launchKicker.textContent = '推荐线路 · READY';
-            primaryTitle.textContent = '推荐使用：' + recommended.route.name;
-
-            if (blockedCount > 0) {
-                primaryHint.textContent = '已检测到「' + recommended.route.name + '」可连接（约 ' +
-                    formatLatency(recommended.result.ms) + '）。当前有 ' + blockedCount +
-                    ' 条 HTTP 线路无法自动检测，仍可在下方直接打开。';
-            } else if (reachableEntries.length > 1) {
-                primaryHint.textContent = '共检测到 ' + reachableEntries.length + ' 条可用线路，「' +
-                    recommended.route.name + '」响应最快（约 ' + formatLatency(recommended.result.ms) +
-                    '）。点击即可直达。';
-            } else {
-                primaryHint.textContent = '仅检测到「' + recommended.route.name + '」可连接（约 ' +
-                    formatLatency(recommended.result.ms) + '）。点击即可直达。';
-            }
-            return;
-        }
-
-        var fallback = getFallbackRoute();
-        setPrimaryLink(fallback.route);
-        launchPanel.classList.remove('is-ready');
-        launchKicker.textContent = '未检测到可达线路 · FALLBACK';
-        primaryTitle.textContent = '暂未检测到可达线路';
-        primaryHint.textContent = (fallback.source === 'saved'
-            ? '仍可打开上次使用的「'
-            : '仍可打开默认的「') + fallback.route.name + '」，或直接尝试下方其他线路。';
-    }
-
-    function runCheck() {
-        var sequence = ++checkSequence;
-        controllers.forEach(function (controller) {
-            controller.abort();
-        });
-        controllers = [];
-
-        launchPanel.classList.remove('is-ready');
-        launchPanel.classList.add('is-checking');
-        launchPanel.setAttribute('aria-busy', 'true');
-        launchKicker.textContent = '正在检测 · CHECKING';
-        primaryTitle.textContent = '正在寻找可用入口…';
-        primaryHint.textContent = hasMixedContentRoutes
-            ? '正在检测可自动探测的线路，通常只需一两秒。'
-            : '正在同时检测 ' + routes.length + ' 条线路，通常只需一两秒。';
-        retestBtn.disabled = true;
-        setCardsToChecking();
-        setPrimaryLink(getFallbackRoute().route);
-
-        Promise.all(routes.map(probeRoute)).then(function (results) {
-            if (sequence !== checkSequence) {
-                return;
-            }
-            applyResults(results);
-        });
     }
 
     themeToggle.addEventListener('click', function () {
         var nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', nextTheme);
-        writeStorage(THEME_KEY, nextTheme);
+        writeTheme(nextTheme);
         themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? '切换到浅色主题' : '切换到深色主题');
     });
 
@@ -1563,28 +798,216 @@ html[data-theme="dark"] .theme-btn .icon-moon {
         themeToggle.setAttribute('aria-label', '切换到深色主题');
     }
 
-    primaryOpen.addEventListener('click', function () {
-        rememberRoute(primaryOpen.href);
-    });
+    // ============================================================
+    // 后台线路检测
+    // 入口始终可用；只有确认线路可用或公网 IP 匹配医院出口时
+    // 才标记推荐。不按运营商猜测：5G CPE 的公网出口是动态的，
+    // 无法仅凭运营商判断访客是否连接在该 CPE 的局域网内。
+    // ============================================================
+    var detectStrip = document.getElementById('detectStrip');
+    var detectText = document.getElementById('detectText');
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.route-row'));
 
-    retestBtn.addEventListener('click', runCheck);
-
-    routeTotal.textContent = String(routes.length);
-    routeCount.textContent = routes.length + ' 条线路';
-
-    if (!routes.length) {
-        launchPanel.classList.remove('is-checking');
-        launchPanel.setAttribute('aria-busy', 'false');
-        launchKicker.textContent = '线路配置为空';
-        primaryTitle.textContent = '暂无可用的文档中心线路';
-        primaryHint.textContent = '请检查页面中的 ROUTES 配置。';
-        routeList.innerHTML = '<p class="empty-state">暂无可用线路，请检查页面中的 ROUTES 配置。</p>';
+    if (!rows.length || typeof window.fetch !== 'function' || typeof window.AbortController !== 'function') {
         return;
     }
 
-    buildRouteCards();
-    httpsNotice.hidden = !hasMixedContentRoutes;
-    runCheck();
+    var PROBE_TIMEOUT = 4000;
+    var IP_LOOKUP_TIMEOUT = 3500;
+    var IP_LOOKUP_URLS = [
+        'https://api.ipify.org?format=json',
+        'https://ipwho.is/'
+    ];
+    // 公网 IP -> 推荐线路。医院电信出口固定，可用于识别医院网络。
+    // 如果 5G CPE 以后有固定公网 IP，可按同样格式追加 routeId: 'cpe'。
+    var PUBLIC_IP_ROUTES = {
+        '117.35.24.98': {
+            routeId: 'hospital',
+            message: '已识别到医院网络，推荐使用医院内网线路'
+        }
+    };
+
+    function isMixedContentBlocked(parsedUrl) {
+        return window.location.protocol === 'https:' && parsedUrl.protocol === 'http:';
+    }
+
+    var routes = [];
+    var routesById = {};
+    var canFullyVerify = true;
+
+    rows.forEach(function (row, index) {
+        var nameElement = row.querySelector('.route-name');
+        var route = {
+            row: row,
+            index: index,
+            id: row.getAttribute('data-route-id') || '',
+            url: '',
+            name: nameElement ? nameElement.textContent.trim() : '',
+            badge: row.querySelector('.route-badge')
+        };
+
+        if (route.id && !routesById[route.id]) {
+            routesById[route.id] = route;
+        }
+
+        var parsedUrl;
+        try {
+            parsedUrl = new URL(row.href, window.location.href);
+        } catch (error) {
+            canFullyVerify = false;
+            routes.push(route);
+            return;
+        }
+
+        route.url = parsedUrl.href;
+        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+            canFullyVerify = false;
+        } else if (isMixedContentBlocked(parsedUrl)) {
+            canFullyVerify = false;
+        }
+        routes.push(route);
+    });
+
+    function markRecommended(route, message) {
+        route.row.classList.add('is-recommended');
+        if (route.badge) {
+            route.badge.hidden = false;
+        }
+        detectStrip.hidden = false;
+        detectStrip.dataset.state = 'found';
+        detectText.textContent = message;
+    }
+
+    function clearDetection() {
+        detectStrip.hidden = true;
+    }
+
+    function probe(route) {
+        var controller = new AbortController();
+        var startedAt = performance.now();
+        var timer = window.setTimeout(function () {
+            controller.abort();
+        }, PROBE_TIMEOUT);
+
+        return window.fetch(route.url, {
+            mode: 'no-cors',
+            method: 'GET',
+            cache: 'no-store',
+            credentials: 'omit',
+            redirect: 'follow',
+            referrerPolicy: 'no-referrer',
+            signal: controller.signal
+        }).then(function () {
+            var elapsed = Math.max(1, Math.round(performance.now() - startedAt));
+            // no-cors 响应读不到正文，拿到响应头就结束请求
+            controller.abort();
+            return { route: route, ms: elapsed };
+        }).catch(function () {
+            return null;
+        }).finally(function () {
+            window.clearTimeout(timer);
+        });
+    }
+
+    function startProbeCheck() {
+        detectStrip.hidden = false;
+        detectStrip.dataset.state = 'checking';
+        detectText.textContent = '正在后台检测更合适的线路…';
+
+        Promise.all(routes.map(probe)).then(function (results) {
+            var reachable = results.filter(Boolean).sort(function (a, b) {
+                return a.ms - b.ms || a.route.index - b.route.index;
+            });
+
+            if (!reachable.length) {
+                clearDetection();
+                return;
+            }
+
+            var best = reachable[0];
+            markRecommended(best.route, '后台检测完成，已标记推荐线路：' + best.route.name);
+        }).catch(clearDetection);
+    }
+
+    function fetchPublicIp(url) {
+        var controller = new AbortController();
+        var timer = window.setTimeout(function () {
+            controller.abort();
+        }, IP_LOOKUP_TIMEOUT);
+
+        return window.fetch(url, {
+            method: 'GET',
+            mode: 'cors',
+            cache: 'no-store',
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            signal: controller.signal
+        }).then(function (response) {
+            if (!response.ok) {
+                throw new Error('IP lookup failed');
+            }
+            return response.json();
+        }).then(function (data) {
+            return data && typeof data.ip === 'string'
+                ? data.ip.trim().replace(/^::ffff:/, '')
+                : '';
+        }).finally(function () {
+            window.clearTimeout(timer);
+        });
+    }
+
+    function startIpCheck() {
+        detectStrip.hidden = false;
+        detectStrip.dataset.state = 'checking';
+        detectText.textContent = '正在后台识别当前网络…';
+
+        var lookupIndex = 0;
+
+        function tryLookup() {
+            if (lookupIndex >= IP_LOOKUP_URLS.length) {
+                clearDetection();
+                return;
+            }
+
+            var url = IP_LOOKUP_URLS[lookupIndex++];
+            fetchPublicIp(url).then(function (ip) {
+                if (!ip) {
+                    tryLookup();
+                    return;
+                }
+
+                var hint = PUBLIC_IP_ROUTES[ip];
+                var route = hint && routesById[hint.routeId];
+                if (!route) {
+                    clearDetection();
+                    return;
+                }
+
+                markRecommended(route, hint.message);
+            }).catch(tryLookup);
+        }
+
+        tryLookup();
+    }
+
+    function beginBackgroundCheck() {
+        if (canFullyVerify) {
+            startProbeCheck();
+            return;
+        }
+
+        // HTTPS 页面无法探测 HTTP 线路，改用固定公网出口做院区识别
+        if (Object.keys(PUBLIC_IP_ROUTES).length) {
+            startIpCheck();
+        }
+    }
+
+    // 等首屏渲染完成后再在后台开始，入口无需等待检测
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(beginBackgroundCheck, { timeout: 800 });
+    } else {
+        window.setTimeout(beginBackgroundCheck, 300);
+    }
 })();
 </script>
 </body>

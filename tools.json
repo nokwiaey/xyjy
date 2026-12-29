@@ -64,7 +64,7 @@
     {
       "title": "文档中心",
       "url": "html/doc-center.html",
-      "desc": "自动检测访问线路，一键打开文档中心",
+      "desc": "选择访问线路，一键打开文档中心",
       "icon": "🗂️",
       "color": "purple",
       "tags": [
