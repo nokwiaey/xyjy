@@ -1,11 +1,12 @@
 // Service Worker - 离线缓存
-const CACHE_NAME = 'xyjy-tools-v19';
+const CACHE_NAME = 'xyjy-tools-v20';
 
 // 需要预缓存的静态资源
 const PRECACHE_URLS = [
     './index.html',
     './manifest.json',
     './icon.svg',
+    './html/doc-center.html',
     './html/phone-directory.html',
     './html/lab-test-query.html',
     './html/jyk_schedule/index.html',
